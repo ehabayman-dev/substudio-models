@@ -1,0 +1,16 @@
+# file	sha256	upstream (fetched by the workflow, checked against sha256, then uploaded to release models-v1)
+rvm-mobilenetv3.onnx	88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828	https://github.com/PeterL1n/RobustVideoMatting/releases/download/v1.0.0/rvm_mobilenetv3_fp32.onnx
+isnet-general-use.onnx	60920e99c45464f2ba57bee2ad08c919a52bbf852739e96947fbb4358c0d964a	https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx
+slimsam-77-encoder.onnx	9f8433273a6750b587779baa0cf5508111001bf7e7acfcf585d370139fd366d0	https://huggingface.co/Xenova/slimsam-77-uniform/resolve/5850ab45f587c112167512ffef949107115e26a0/onnx/vision_encoder.onnx
+slimsam-77-decoder.onnx	f4514391764fbd56e08e119060d874ecd7d52994bfb1968af159e12d4943b5bb	https://huggingface.co/Xenova/slimsam-77-uniform/resolve/5850ab45f587c112167512ffef949107115e26a0/onnx/prompt_encoder_mask_decoder.onnx
+realesr-general-x4v3.onnx	1940a93ee08283a0a7286183186357b1688fe9fa8ede74604b424586aaddf112	https://huggingface.co/CoderViking/realesr-general-x4v3-onnx/resolve/c6a971706797c7502945a2b4c4274fce4900d4ab/realesr-general-x4v3.onnx
+gtcrn_simple.onnx	e77603ac0c23dac3227dd2d7135b3a585cbee2679048aecfa886657d3ae1b534	https://github.com/k2-fsa/sherpa-onnx/releases/download/speech-enhancement-models/gtcrn_simple.onnx
+ggml-tiny.en.bin	921e4cf8686fdd993dcd081a5da5b6c365bfde1162e72b08d75ac75289920b1f	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en.bin
+ggml-tiny.bin	be07e048e1e599ad46341c8d2a135645097a538221678b7acdd1b1919c6e1b21	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.bin
+ggml-base.en.bin	a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.en.bin
+ggml-base.bin	60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-base.bin
+ggml-small.en.bin	c6138d6d58ecc8322097e0f987c32f1be8bb0a18532a3f88f734d1bbf9c41e5d	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.en.bin
+ggml-small.bin	1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b	https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-small.bin
+kokoro-int8-multi-lang-v1_0.tar.bz2	986f8279096a8feeba7debbb229c9d878cb52caed46ad53279b2a0557bf121d7	https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2
+kokoro-multi-lang-v1_0.tar.bz2	554078e536e7f426be00f3bda601307dbc26b3baa3607af962abe61fe167c25c	https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-multi-lang-v1_0.tar.bz2
+sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2	f4da7c7bd465f7b91e89191487fe90504396a51d6f0bcf94d0787633e2657293	https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-pocket-tts-int8-2026-01-26.tar.bz2
