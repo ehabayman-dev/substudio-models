@@ -1,0 +1,48 @@
+name: mirror-models
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: models-v1
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch each model from upstream, check its SHA-256, upload it to the release
+        run: |
+          set -euo pipefail
+          mkdir -p dl
+          grep -v '^#' models.tsv | grep -v '^[[:space:]]*$' > list.txt
+          while IFS=$'\t' read -r name sha url; do
+            echo "== $name"
+            curl -fSL --retry 8 --retry-all-errors --retry-delay 10 -C - -o "dl/$name" "$url"
+            echo "$sha  dl/$name" | sha256sum -c -
+            ls -l "dl/$name"
+            gh release upload "$TAG" "dl/$name" --clobber --repo "$GITHUB_REPOSITORY"
+            rm -f "dl/$name"
+          done < list.txt
+
+      - name: Check the release lists every model at its size, and is open without a login
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[] | "\(.size)\t\(.name)"' > assets.txt
+          cat assets.txt
+          count=0
+          while IFS=$'\t' read -r name sha url; do
+            count=$((count + 1))
+            listed=$(awk -F'\t' -v n="$name" '$2==n {print $1}' assets.txt)
+            [ -n "$listed" ] || { echo "missing $name"; exit 1; }
+            code=$(curl -sIL -o /dev/null -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$name")
+            echo "$code $name"
+            [ "$code" = "200" ] || { echo "not public: $name"; exit 1; }
+          done < list.txt
+          echo "models checked: $count"
+          awk -F'\t' '{s+=$1; n++} END {print "assets: " n ", bytes: " s}' assets.txt
