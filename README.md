@@ -3,7 +3,7 @@
 These are the model files the SubStudio PRO app downloads when you first use a tool that needs one (background removal, smart brush, enhance, voice isolation, auto captions, voice). They are mirrored here from their original places, and the app checks each file's SHA-256 before using it.
 
 Release `models-v1` holds every file. Download link pattern:
-https://github.com/ehabayman0808-cell/substudio-models/releases/download/models-v1/FILE
+https://github.com/ehabayman-dev/substudio-models/releases/tag/models-v1
 
 Files (the app's own names):
 - rvm-mobilenetv3.onnx (person background removal, GPL-3.0, from PeterL1n/RobustVideoMatting)
